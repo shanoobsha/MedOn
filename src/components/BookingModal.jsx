@@ -1,70 +1,72 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 
 export default function BookingModal({ open, onClose }) {
-  const dialogRef = useRef(null);
   const [submitted, setSubmitted] = useState(false);
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (open && !dialog.open) {
-      setSubmitted(false);
-      dialog.showModal();
-    } else if (!open && dialog.open) {
-      dialog.close();
-    }
-  }, [open]);
+  const closeModal = () => {
+    setSubmitted(false);
+    onClose();
+  };
 
   const handleSubmit = (event) => {
     event.preventDefault();
     setSubmitted(true);
   };
 
+  if (!open) return null;
+
   return (
-    <dialog
-      className="booking-dialog"
-      ref={dialogRef}
-      onClose={onClose}
+    <div
+      className="booking-overlay"
       onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget) closeModal();
       }}
-      aria-labelledby="booking-title"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") closeModal();
+      }}
     >
-      <button
-        className="booking-close"
-        type="button"
-        onClick={onClose}
-        aria-label="Close booking dialog"
+      <div
+        className="booking-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="booking-title"
+        tabIndex={-1}
       >
-        ×
-      </button>
-      <span className="eyebrow">Online consultations</span>
-      <h2 id="booking-title">Book a meeting</h2>
-      {submitted ? (
-        <p className="booking-notice" role="status">
-          Thanks for your interest. This demo form isn’t connected to a booking
-          service yet, so your request hasn’t been sent.
-        </p>
-      ) : (
-        <form className="booking-form" onSubmit={handleSubmit}>
-          <label>
-            Your name
-            <input name="name" type="text" autoComplete="name" required />
-          </label>
-          <label>
-            Email address
-            <input name="email" type="email" autoComplete="email" required />
-          </label>
-          <label>
-            Preferred date
-            <input name="date" type="date" />
-          </label>
-          <button className="button button-primary" type="submit">
-            Request a meeting
-          </button>
-        </form>
-      )}
-    </dialog>
+        <button
+          className="booking-close"
+          type="button"
+          onClick={closeModal}
+          aria-label="Close booking dialog"
+        >
+          ×
+        </button>
+        <span className="eyebrow">Online consultations</span>
+        <h2 id="booking-title">Book a meeting</h2>
+        {submitted ? (
+          <p className="booking-notice" role="status">
+            Thanks for your interest. This demo form isn’t connected to a booking
+            service yet, so your request hasn’t been sent.
+          </p>
+        ) : (
+          <form className="booking-form" onSubmit={handleSubmit}>
+            <label>
+              Your name
+              <input name="name" type="text" autoComplete="name" required />
+            </label>
+            <label>
+              Email address
+              <input name="email" type="email" autoComplete="email" required />
+            </label>
+            <label>
+              Preferred date
+              <input name="date" type="date" />
+            </label>
+            <button className="button button-primary" type="submit">
+              Request a meeting
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
   );
 }

@@ -1,4 +1,5 @@
 import React from "react";
+import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import logo from "../assets/images/logo.png";
 
 export default function Footer() {
@@ -11,9 +12,15 @@ export default function Footer() {
         <small>© MedOn. All rights reserved.</small>
       </div>
       <div className="social-links" aria-label="Social media">
-        <a href="https://www.facebook.com/" aria-label="Facebook">f</a>
-        <a href="https://www.instagram.com/" aria-label="Instagram">◎</a>
-        <a href="https://www.linkedin.com/" aria-label="LinkedIn">in</a>
+        <a href="https://www.facebook.com/" aria-label="Facebook">
+          <FaFacebookF aria-hidden="true" />
+        </a>
+        <a href="https://www.instagram.com/" aria-label="Instagram">
+          <FaInstagram aria-hidden="true" />
+        </a>
+        <a href="https://www.linkedin.com/" aria-label="LinkedIn">
+          <FaLinkedinIn aria-hidden="true" />
+        </a>
       </div>
     </footer>
   );
